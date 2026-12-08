@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Time It</title>
+  <link rel="stylesheet" href="Main.css">
+</head>
+<body>
+  <div class="opening">
+    <div class="top-bar">
+      <a href="../../index.html">Back to projects</a>
+    </div>
+
+    <section class="intro">
+      <h1>TIME IT</h1>
+
+      <div class="intro-details">
+        <a class="timer-link" href="#timer">Go to timer</a>
+
+        <p>
+          Name a task, press Start, and go do it.
+          Press Done when you finish to add a card with its actual duration.
+        </p>
+
+        <p>
+          How long does washing the dishes or revising a poster really take?
+          Time the little things you do often to get a better sense of
+          how much time to set aside.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <section class="timer" id="timer">
+    <p id="clock">00:00:00</p>
+
+    <div class="timer-controls">
+      <label for="task">What are you timing?</label>
+      <input id="task" type="text">
+
+      <div class="controls">
+        <button id="start" type="button">Start</button>
+        <button id="done" type="button">Done</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="history" id="completed">
+    <h2>Completed</h2>
+    <ul id="history"></ul>
+  </section>
+
+  <script src="Main.js"></script>
+</body>
+</html>
