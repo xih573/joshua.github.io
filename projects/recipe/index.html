@@ -1,132 +1,155 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How to Time Travel</title>
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+  <div class="title" id="cover">
+    <h1>HOW TO<br>TIME TRAVEL</h1>
 
-  <div class="title">
-    <h1>
-      HOW TO <br>
-      TIME TRAVEL
-    </h1>
-
-    <h2>
-      A simple guide to<br>
-      traveling into the future.
-    </h2>
-
-    <h3>By Joshua</h3>
+    <div class="page-links">
+      <button id="read-guide" type="button">Read the guide</button>
+    </div>
   </div>
 
+  <div id="guide">
+    <div class="section">
+      <h2>What You Need</h2>
 
-  <div class="section">
-    <h2>What You Need</h2>
+      <p>1. A bed</p>
+      <p>2. A pillow</p>
+      <p>3. A blanket</p>
+      <p>4. An alarm clock</p>
+    </div>
 
-    <p>1. A bed</p>
-    <p>2. A pillow</p>
-    <p>3. A blanket</p>
-    <p>4. An alarm clock</p>
+    <div class="section">
+      <h2>Instructions</h2>
+
+      <h3>Step 1</h3>
+      <p>
+        Set an alarm for around 6:00 or 7:00 in the morning.<br>
+        (The time is only a recommendation. Set the alarm based on your own schedule.)
+      </p>
+
+      <h3>Step 2</h3>
+      <p>When the alarm rings, turn it off.</p>
+
+      <h3>Step 3</h3>
+      <p>Tell yourself, “I will sleep for five more minutes.”</p>
+
+      <h3>Step 4</h3>
+      <p>Close your eyes and go back to sleep.</p>
+
+      <h3>Step 5</h3>
+      <p>
+        When you wake up again, check the time.
+        You may discover that one or two hours have passed.
+      </p>
+
+      <div class="page-links">
+        <button id="see-results" type="button">See the results</button>
+      </div>
+    </div>
   </div>
 
-
-  <div class="section">
-    <h2>Instructions</h2>
-
-    <h3>Step 1</h3>
-    <p>
-      Set an alarm for around 6:00 or 7:00 in the morning.<br>
-      (The time is only a recommendation. Set the alarm based on your own schedule.)
-    </p>
-
-    <h3>Step 2</h3>
-    <p>
-      When the alarm rings, turn it off.
-    </p>
-
-    <h3>Step 3</h3>
-    <p>
-      Tell yourself, "I will sleep for five more minutes."
-    </p>
-
-    <h3>Step 4</h3>
-    <p>
-      Close your eyes and go back to sleep.
-    </p>
-
-    <h3>Step 5</h3>
-    <p>
-      When you wake up again, check the time.
-      You may discover that one or two hours have passed.
-    </p>
-  </div>
-
-
-  <div class="section">
+  <div class="section" id="results">
     <h2>Results</h2>
 
     <div class="results-container">
-
       <div class="result">
         <h3>Participant 1</h3>
 
         <div class="photo-container">
-
           <div class="photo-item">
             <p>Alarm</p>
             <div class="result-image-box">
-             <img src="img/cindy clock.png">
+              <img src="img/cindy clock.png"
+                   alt="Participant 1's alarm set for 6:00 AM">
             </div>
           </div>
 
           <div class="photo-item">
             <p>Wake-up Time</p>
             <div class="result-image-box">
-              <img src="img/cindy real wake up time.png">
+              <img src="img/cindy real wake up time.png"
+                   alt="Participant 1's wake-up time of 8:45 AM">
             </div>
           </div>
-
         </div>
 
         <p>Original Alarm: 6:00 AM</p>
-        <p>Expected Sleep Time: 10 minutes</p>
+        <p>Planned Extra Sleep: 10 minutes</p>
         <p>Actual Wake-up Time: 8:45 AM</p>
+        <p><strong>Time Traveled: 2 hours 45 minutes</strong></p>
       </div>
-
 
       <div class="result">
         <h3>Participant 2</h3>
 
         <div class="photo-container">
-
           <div class="photo-item">
             <p>Alarm</p>
-
             <div class="result-image-box">
-            <img src="img/justin Clock.png">
+              <img src="img/justin Clock.png"
+                   alt="Participant 2's alarm set for 7:00 AM">
             </div>
           </div>
 
           <div class="photo-item">
             <p>Wake-up Time</p>
-
             <div class="result-image-box">
-             <img src="img/justin real wake up time.png">
+              <img src="img/justin real wake up time.png"
+                   alt="Participant 2's wake-up time of 7:48 AM">
             </div>
           </div>
-
         </div>
 
-        <p>Original Alarm: 7:00</p>
-        <p>Expected Sleep Time: 5 minutes</p>
-        <p>Actual Wake-up Time: 7:48</p>
+        <p>Original Alarm: 7:00 AM</p>
+        <p>Planned Extra Sleep: 5 minutes</p>
+        <p>Actual Wake-up Time: 7:48 AM</p>
+        <p><strong>Time Traveled: 48 minutes</strong></p>
       </div>
+    </div>
 
+    <div class="page-links">
+      <button id="back-cover" type="button">Back to cover</button>
     </div>
   </div>
 
+  <script>
+    let cover = document.querySelector("#cover");
+    let guide = document.querySelector("#guide");
+    let results = document.querySelector("#results");
 
+    let readGuide = document.querySelector("#read-guide");
+    let seeResults = document.querySelector("#see-results");
+    let backCover = document.querySelector("#back-cover");
+
+    function showGuide() {
+      cover.style.display = "none";
+      guide.style.display = "block";
+      window.scrollTo(0, 0);
+    }
+
+    function showResults() {
+      guide.style.display = "none";
+      results.style.display = "block";
+      window.scrollTo(0, 0);
+    }
+
+    function showCover() {
+      results.style.display = "none";
+      cover.style.display = "";
+      window.scrollTo(0, 0);
+    }
+
+    readGuide.addEventListener("click", showGuide);
+    seeResults.addEventListener("click", showResults);
+    backCover.addEventListener("click", showCover);
+  </script>
 </body>
 </html>

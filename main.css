@@ -9,8 +9,6 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-/* Homepage heading */
-
 .heading {
   padding: 24px 5% 32px;
   background-color: #f5f2eb;
@@ -30,9 +28,6 @@ body {
 
 .heading-info p {
   margin: 0;
-}
-
-.heading-info p:last-child {
   text-align: right;
 }
 
@@ -44,8 +39,6 @@ h1 {
   letter-spacing: -0.06em;
   text-transform: uppercase;
 }
-
-/* Project tiles */
 
 .entries {
   width: 90%;
@@ -70,7 +63,7 @@ h1 {
 
 .number {
   font-family: "Courier New", Courier, monospace;
-  font-size: clamp(20px, 2.3vw, 40px);
+  font-size: 30px;
   line-height: 1;
 }
 
@@ -80,19 +73,16 @@ h1 {
   right: 16px;
   bottom: 16px;
   margin: 0;
-  font-size: clamp(17px, 1.8vw, 32px);
+  font-size: 30px;
   font-weight: 700;
   line-height: 1;
   text-align: left;
   text-transform: uppercase;
 }
 
-.entry:hover h2,
-.entry:focus h2 {
+.entry:hover h2 {
   text-decoration: underline;
 }
-
-/* Original project colors */
 
 .walk {
   background-color: #9e4734;
@@ -133,7 +123,15 @@ h1 {
   background-color: #ff755f;
 }
 
-/* Small screens */
+@media (max-width: 1100px) {
+  .number {
+    font-size: 24px;
+  }
+
+  .entry h2 {
+    font-size: 18px;
+  }
+}
 
 @media (max-width: 760px) {
   h1 {
@@ -147,10 +145,14 @@ h1 {
     padding-top: 24px;
   }
 
+  .number {
+    font-size: 20px;
+  }
+
   .entry h2 {
     left: 12px;
     right: 12px;
     bottom: 12px;
-    font-size: clamp(14px, 3.2vw, 22px);
+    font-size: 16px;
   }
 }

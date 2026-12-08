@@ -16,12 +16,18 @@ a {
   color: inherit;
 }
 
+/* Header */
+
 .header {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
-  gap: 30px;
   align-items: center;
+  gap: 30px;
   padding: 40px 0;
+}
+
+.header p {
+  margin: 0;
 }
 
 .header h1 {
@@ -47,13 +53,14 @@ a {
   font-size: 14px;
 }
 
+/* Gallery grid */
+
 .gallery,
 .details,
 .footer {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  column-gap: 30px;
-  row-gap: 60px;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 60px 30px;
 }
 
 .card {
@@ -69,9 +76,44 @@ a {
 .card img {
   display: block;
   width: 100%;
-  aspect-ratio: 1;
-  object-fit: contain;
-  background-color: #f1efeb;
+  aspect-ratio: 1 / 1;
+  padding: 16% 14% 0;
+  object-fit: cover;
+  background-color: #ded6c6;
+}
+
+/* Background colors */
+
+.horus img {
+  background-color: #b96e42;
+}
+
+.perseus img {
+  background-color: #627f95;
+}
+
+.nakht img {
+  background-color: #d6ad59;
+}
+
+.armor img {
+  background-color: #a64942;
+}
+
+.bedroom img {
+  background-color: #9b7656;
+}
+
+.firearms img {
+  background-color: #70877f;
+}
+
+.european img {
+  background-color: #77788e;
+}
+
+.helmet img {
+  background-color: #ad956f;
 }
 
 h2 {
@@ -85,8 +127,8 @@ h2 {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  text-align: center;
   padding: 20px;
+  text-align: center;
 }
 
 .visit-note h2 {
@@ -96,6 +138,8 @@ h2 {
 .visit-note p {
   font-size: 14px;
 }
+
+/* About and footer */
 
 .details {
   margin: 90px 0;
@@ -112,6 +156,8 @@ h2 {
   font-size: 13px;
 }
 
+/* Smaller screens */
+
 @media (max-width: 900px) {
   .header {
     grid-template-columns: 1fr;
@@ -119,7 +165,7 @@ h2 {
   }
 
   .header h1 {
-    text-align: start;
+    text-align: left;
   }
 
   .header nav {
@@ -128,6 +174,24 @@ h2 {
 
   .gallery,
   .details {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  body {
+    padding: 0 20px;
+  }
+
+  .intro {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .gallery,
+  .details,
+  .footer {
+    grid-template-columns: 1fr;
+    gap: 30px;
   }
 }

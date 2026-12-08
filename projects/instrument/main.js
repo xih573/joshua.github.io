@@ -1,33 +1,65 @@
+let hint = document.querySelector("#hint");
+let keyDisplay = document.querySelector("#key-display");
+
 let synth;
+let fadeTimer;
+let notes = ["C4", "D4", "E4", "G4", "A4", "C5", "D5", "E5"];
 
-let notes = {
-  m: "C4",
-  y: "E4",
-  n: "G4",
-  a: "A4",
-  e: "D4",
-  i: "C5",
-  s: "D5",
-  j: "E5",
-  o: "G5",
-  h: "A5",
-  u: "C6",
-  ' ':"F4"
-};
-
-async function playSound(event) {
-  let key = event.key.toLowerCase();
-  let note = notes[key];
-
-  if (!note || event.repeat) return;
-
-  await Tone.start();
-
-  if (!synth) {
-    synth = new Tone.MonoSynth().toDestination();
+async function playKey(event) {
+  if (event.repeat || event.metaKey || event.ctrlKey || event.altKey) {
+    return;
   }
 
-  synth.triggerAttackRelease(note, "16n");
+  let key = event.key;
+
+  if (key === " " || key === "Backspace" || key.slice(0, 5) === "Arrow") {
+    event.preventDefault();
+  }
+
+  let label = key.toUpperCase();
+
+  if (key === " ") {
+    label = "SPACE";
+  }
+
+  hint.style.display = "none";
+  keyDisplay.textContent = label;
+  keyDisplay.classList.remove("fade");
+  keyDisplay.classList.remove("key-name");
+
+  if (label.length > 1) {
+    keyDisplay.classList.add("key-name");
+  }
+
+  clearTimeout(fadeTimer);
+
+  fadeTimer = setTimeout(function () {
+    keyDisplay.classList.add("fade");
+  }, 100);
+
+  if (!synth) {
+    try {
+      await Tone.start();
+
+      if (!synth) {
+        synth = new Tone.PolySynth(Tone.Synth).toDestination();
+        synth.volume.value = -12;
+      }
+    } catch (error) {
+      console.log(error);
+      return;
+    }
+  }
+
+  let noteIndex = 0;
+  let lowerKey = key.toLowerCase();
+
+  for (let i = 0; i < lowerKey.length; i++) {
+    noteIndex = noteIndex + lowerKey.charCodeAt(i);
+  }
+
+  noteIndex = noteIndex % notes.length;
+  synth.triggerAttackRelease(notes[noteIndex], "16n");
 }
 
-document.addEventListener("keydown", playSound);
+document.addEventListener("keydown", playKey);
